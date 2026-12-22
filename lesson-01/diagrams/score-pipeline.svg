@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" font-family="Helvetica, Arial, sans-serif">
+  <title>How solbench turns bytes, FLOPs and a measured time into percent of speed of light</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="340" fill="#ffffff"/>
+  <text x="450" y="30" font-size="17" font-weight="bold" text-anchor="middle" fill="#111827">From three numbers to one score</text>
+
+  <!-- inputs from the kernel -->
+  <rect x="20" y="60" width="170" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="84" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">bytes moved</text>
+  <text x="105" y="104" font-size="12" text-anchor="middle" fill="#1e3a8a">e.g. 504 MB</text>
+
+  <rect x="20" y="148" width="170" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="105" y="172" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">FLOPs done</text>
+  <text x="105" y="192" font-size="12" text-anchor="middle" fill="#1e3a8a">e.g. 42 MFLOP</text>
+
+  <!-- device peaks -->
+  <rect x="20" y="236" width="170" height="70" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="105" y="260" font-size="13" font-weight="bold" text-anchor="middle" fill="#7c2d12">sol.json</text>
+  <text x="105" y="278" font-size="12" text-anchor="middle" fill="#7c2d12">168 GB/s</text>
+  <text x="105" y="295" font-size="12" text-anchor="middle" fill="#7c2d12">6.77 TFLOP/s fp32</text>
+
+  <!-- SOL time -->
+  <rect x="290" y="140" width="210" height="96" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="395" y="166" font-size="13" font-weight="bold" text-anchor="middle" fill="#14532d">SOL time</text>
+  <text x="395" y="186" font-size="12" text-anchor="middle" fill="#14532d">max(bytes / BW,</text>
+  <text x="395" y="202" font-size="12" text-anchor="middle" fill="#14532d">FLOPs / peak)</text>
+  <text x="395" y="222" font-size="12" text-anchor="middle" fill="#14532d">= 3.000 ms (memory)</text>
+
+  <!-- measured -->
+  <rect x="590" y="50" width="180" height="56" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="680" y="74" font-size="13" font-weight="bold" text-anchor="middle" fill="#1e3a8a">measured time</text>
+  <text x="680" y="94" font-size="12" text-anchor="middle" fill="#1e3a8a">4.000 ms</text>
+
+  <!-- score -->
+  <rect x="600" y="150" width="160" height="96" rx="10" fill="#111827"/>
+  <text x="680" y="180" font-size="13" text-anchor="middle" fill="#ffffff">% of SOL</text>
+  <text x="680" y="200" font-size="11" text-anchor="middle" fill="#d1d5db">100 x SOL / measured</text>
+  <text x="680" y="230" font-size="22" font-weight="bold" text-anchor="middle" fill="#ffffff">75.0%</text>
+
+  <!-- arrows -->
+  <g stroke="#374151" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+    <line x1="190" y1="88" x2="288" y2="166"/>
+    <line x1="190" y1="176" x2="288" y2="188"/>
+    <line x1="190" y1="271" x2="288" y2="212"/>
+    <line x1="500" y1="198" x2="598" y2="198"/>
+    <line x1="680" y1="106" x2="680" y2="148"/>
+  </g>
+  <text x="395" y="300" font-size="11" text-anchor="middle" fill="#6b7280">the larger term names the bound: here memory</text>
+</svg>

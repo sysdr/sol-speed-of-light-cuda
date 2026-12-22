@@ -1,0 +1,36 @@
+{
+  "units": {
+    "memory_gbps": "DRAM bandwidth in GB/s (1e9 bytes per second)",
+    "tflops": "dense peak in TFLOP/s (1e12 FLOP per second), no structured sparsity"
+  },
+  "devices": {
+    "rtx3050": {
+      "name": "NVIDIA GeForce RTX 3050 6GB",
+      "arch": "sm_86",
+      "memory_gbps": 168,
+      "tflops": {"fp32": 6.77, "fp16": 27.1, "bf16": 27.1},
+      "source": "Derived from the spec sheet: 2304 CUDA cores x 2 FLOP x 1.47 GHz boost; tensor fp16 is 4x fp32 on GA10x (FP16 accumulate); 96-bit GDDR6 at 14 Gbps."
+    },
+    "rtx5090": {
+      "name": "NVIDIA GeForce RTX 5090",
+      "arch": "sm_120",
+      "memory_gbps": 1792,
+      "tflops": {"fp32": 104.8, "fp16": 419, "bf16": 419, "fp8": 838, "fp4": 1676},
+      "source": "RTX Blackwell whitepaper dense tensor peaks; 512-bit GDDR7 at 28 Gbps."
+    },
+    "h100-sxm": {
+      "name": "NVIDIA H100 SXM5 80GB",
+      "arch": "sm_90",
+      "memory_gbps": 3350,
+      "tflops": {"fp64": 34, "fp32": 67, "tf32": 494.7, "fp16": 989.4, "bf16": 989.4, "fp8": 1978.9},
+      "source": "H100 datasheet, SXM column; sparse numbers halved to dense."
+    },
+    "b200": {
+      "name": "NVIDIA B200 (HGX)",
+      "arch": "sm_100",
+      "memory_gbps": 8000,
+      "tflops": {"fp16": 2250, "bf16": 2250, "fp8": 4500, "fp4": 9000},
+      "source": "HGX B200 datasheet, per-GPU share; sparse numbers halved to dense."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "lesson": 1,
+  "title": "Day 1: Speed of Light: Scoring a Kernel Against Its Fastest Possible Time",
+  "runtime": "python",
+  "target": "wsl",
+  "services": [],
+  "commands": {
+    "setup": "pip install -r requirements.txt",
+    "build": "python -m compileall -q solbench main.py",
+    "test": "python -m pytest -v",
+    "run": "python main.py"
+  },
+  "expected_output": [
+    "score: 75.0% of speed of light",
+    "score: 69.5% of speed of light",
+    "rtx3050: ridge 161 FLOP/byte -> compute-bound",
+    "rtx5090: ridge 234 FLOP/byte -> compute-bound",
+    "h100-sxm: ridge 295 FLOP/byte -> memory-bound",
+    "b200: ridge 281 FLOP/byte -> memory-bound"
+  ],
+  "timeouts": {"setup": 600, "build": 300, "test": 300, "run": 120},
+  "claims": [
+    {"id": "c7", "text": "SOL time is the larger of bytes/bandwidth and FLOPs/peak: 3 ms for the 504 MB vector add on an RTX 3050 and 138.911 us for the 4096 GEMM on an H100.", "test": "test_sol_time_is_the_slower_of_memory_and_math"},
+    {"id": "c8", "text": "The 42M-element fp32 vector add measured at 4 ms on an RTX 3050 scores 75% of SOL.", "test": "test_percent_of_sol_vector_add_rtx3050"},
+    {"id": "c9", "text": "The 4096 fp16 GEMM measured at 200 us on an H100 scores about 69.5% of SOL.", "test": "test_percent_of_sol_gemm_h100"},
+    {"id": "c11", "text": "Asking for a dtype missing from sol.json (B200 fp32) raises an error that lists the dtypes it has.", "test": "test_missing_dtype_raises_and_lists_known_ones"},
+    {"id": "c12", "text": "A measured time of zero or less is rejected.", "test": "test_nonpositive_time_is_rejected"},
+    {"id": "c13", "text": "sol.json holds four devices and is converted to bytes/s and FLOP/s on load.", "test": "test_table_peaks_are_converted_to_si_units"},
+    {"id": "c14", "text": "The CLI scores raw bytes, FLOPs and seconds and prints the bound, SOL time and score.", "test": "test_cli_scores_a_raw_kernel"},
+    {"id": "c15", "text": "Without --seconds the CLI prints the SOL time and no score.", "test": "test_cli_gemm_without_seconds_prints_sol_time_only"},
+    {"id": "c16", "text": "An unknown device prints an error and the CLI exits with code 2.", "test": "test_cli_reports_unknown_device"}
+  ],
+  "diagrams": ["score-pipeline"]
+}
